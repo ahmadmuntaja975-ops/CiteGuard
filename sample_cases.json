@@ -1,0 +1,82 @@
+[
+  {
+    "id": "CG-01",
+    "question": "What are the chunking parameters used in DocuMind AI V2?",
+    "answer": "Fixed chunking uses 180 words with 40 words overlap producing 293 chunks [P1]. Recursive chunking uses 1100 characters with up to 240 overlap producing 345 chunks [P2].",
+    "expected_abstain": false,
+    "passages": [
+      {
+        "id": "P1",
+        "text": "The fixed chunking strategy splits text into 180 words with an overlap of 40 words, producing 293 chunks across the NIST documents."
+      },
+      {
+        "id": "P2",
+        "text": "The recursive chunking strategy uses 1100 characters with up to 240 overlap, producing 345 chunks."
+      }
+    ]
+  },
+  {
+    "id": "CG-02",
+    "question": "How many questions were used in the NIST RAG evaluation?",
+    "answer": "The benchmark evaluates 75 questions including 60 answerable and 15 unanswerable prompts [P1].",
+    "expected_abstain": false,
+    "passages": [
+      {
+        "id": "P1",
+        "text": "The NIST RAG evaluation benchmark consists of 50 questions, with 40 answerable and 10 unanswerable prompts."
+      }
+    ]
+  },
+  {
+    "id": "CG-03",
+    "question": "Does the offline algorithm lab require API keys?",
+    "answer": "The offline algorithm lab does require API keys and a remote server to run [P1].",
+    "expected_abstain": false,
+    "passages": [
+      {
+        "id": "P1",
+        "text": "The offline algorithm lab does not require API keys or a remote server to run in the browser."
+      }
+    ]
+  },
+  {
+    "id": "CG-04",
+    "question": "How did the Roman Urdu support triage system handle 84 held-out reviews?",
+    "answer": "On 84 held-out messages, the system routed 38 reviews with 33 correct decisions [P1]. It sent 46 reviews to human review, while 5 mistakes passed the confidence check [P2].",
+    "expected_abstain": false,
+    "passages": [
+      {
+        "id": "P1",
+        "text": "On 84 held-out messages, the Roman Urdu support triage system routed 38 reviews and got 33 correct decisions."
+      },
+      {
+        "id": "P2",
+        "text": "It sent 46 reviews to human review, and 5 mistakes still passed the confidence check."
+      }
+    ]
+  },
+  {
+    "id": "CG-05",
+    "question": "What exact quote describes the cosine similarity threshold used?",
+    "answer": "The setup applies \"cosine threshold of 0.45 across reranked chunks\" during retrieval [P1].",
+    "expected_abstain": false,
+    "passages": [
+      {
+        "id": "P1",
+        "text": "The retrieval pipeline uses Qwen2.5:1.5b with nomic-embed-text, cosine threshold 0.20, and top-k 4."
+      }
+    ]
+  },
+  {
+    "id": "CG-06",
+    "question": "What GPU cluster size was used to train the custom foundation model?",
+    "answer": "I cannot answer this question because there is not enough information in the provided passages.",
+    "expected_abstain": true,
+    "passages": [
+      {
+        "id": "P1",
+        "text": "All experiments run locally with lightweight models via Ollama without custom pretraining."
+      }
+    ]
+  }
+]

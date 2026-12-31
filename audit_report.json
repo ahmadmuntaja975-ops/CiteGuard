@@ -1,0 +1,210 @@
+{
+  "summary": {
+    "total_cases": 6,
+    "pass_count": 3,
+    "review_count": 0,
+    "fail_count": 3,
+    "avg_faithfulness": 0.5,
+    "avg_citation_precision": 0.5,
+    "avg_numeric_accuracy": 0.667,
+    "total_claims": 7,
+    "claim_status_counts": {
+      "SUPPORTED": 4,
+      "PARTIAL": 0,
+      "UNSUPPORTED": 2,
+      "CONTRADICTED": 1
+    }
+  },
+  "cases": [
+    {
+      "case_id": "CG-01",
+      "question": "What are the chunking parameters used in DocuMind AI V2?",
+      "answer": "Fixed chunking uses 180 words with 40 words overlap producing 293 chunks [P1]. Recursive chunking uses 1100 characters with up to 240 overlap producing 345 chunks [P2].",
+      "expected_abstain": false,
+      "abstained": false,
+      "faithfulness": 1.0,
+      "citation_precision": 1.0,
+      "numeric_accuracy": 1.0,
+      "claims": [
+        {
+          "claim_index": 1,
+          "claim_text": "Fixed chunking uses 180 words with 40 words overlap producing 293 chunks .",
+          "cited_ids": [
+            "P1"
+          ],
+          "status": "SUPPORTED",
+          "support_score": 0.9,
+          "matched_passage_id": "P1",
+          "missing_numbers": [],
+          "unverified_quotes": [],
+          "contradiction_flag": false,
+          "citation_valid": true,
+          "reason": "High lexical overlap with valid citation"
+        },
+        {
+          "claim_index": 2,
+          "claim_text": "Recursive chunking uses 1100 characters with up to 240 overlap producing 345 chunks .",
+          "cited_ids": [
+            "P2"
+          ],
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "matched_passage_id": "P2",
+          "missing_numbers": [],
+          "unverified_quotes": [],
+          "contradiction_flag": false,
+          "citation_valid": true,
+          "reason": "High lexical overlap with valid citation"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "case_id": "CG-02",
+      "question": "How many questions were used in the NIST RAG evaluation?",
+      "answer": "The benchmark evaluates 75 questions including 60 answerable and 15 unanswerable prompts [P1].",
+      "expected_abstain": false,
+      "abstained": false,
+      "faithfulness": 0.0,
+      "citation_precision": 0.0,
+      "numeric_accuracy": 0.0,
+      "claims": [
+        {
+          "claim_index": 1,
+          "claim_text": "The benchmark evaluates 75 questions including 60 answerable and 15 unanswerable prompts .",
+          "cited_ids": [
+            "P1"
+          ],
+          "status": "UNSUPPORTED",
+          "support_score": 0.5,
+          "matched_passage_id": "P1",
+          "missing_numbers": [
+            "15",
+            "60",
+            "75"
+          ],
+          "unverified_quotes": [],
+          "contradiction_flag": false,
+          "citation_valid": true,
+          "reason": "Ungrounded number(s): 15, 60, 75"
+        }
+      ],
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "CG-03",
+      "question": "Does the offline algorithm lab require API keys?",
+      "answer": "The offline algorithm lab does require API keys and a remote server to run [P1].",
+      "expected_abstain": false,
+      "abstained": false,
+      "faithfulness": 0.0,
+      "citation_precision": 0.0,
+      "numeric_accuracy": 1.0,
+      "claims": [
+        {
+          "claim_index": 1,
+          "claim_text": "The offline algorithm lab does require API keys and a remote server to run .",
+          "cited_ids": [
+            "P1"
+          ],
+          "status": "CONTRADICTED",
+          "support_score": 1.0,
+          "matched_passage_id": "P1",
+          "missing_numbers": [],
+          "unverified_quotes": [],
+          "contradiction_flag": true,
+          "citation_valid": true,
+          "reason": "Negation mismatch against closest cited passage"
+        }
+      ],
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "CG-04",
+      "question": "How did the Roman Urdu support triage system handle 84 held-out reviews?",
+      "answer": "On 84 held-out messages, the system routed 38 reviews with 33 correct decisions [P1]. It sent 46 reviews to human review, while 5 mistakes passed the confidence check [P2].",
+      "expected_abstain": false,
+      "abstained": false,
+      "faithfulness": 1.0,
+      "citation_precision": 1.0,
+      "numeric_accuracy": 1.0,
+      "claims": [
+        {
+          "claim_index": 1,
+          "claim_text": "On 84 held-out messages, the system routed 38 reviews with 33 correct decisions .",
+          "cited_ids": [
+            "P1"
+          ],
+          "status": "SUPPORTED",
+          "support_score": 1.0,
+          "matched_passage_id": "P1",
+          "missing_numbers": [],
+          "unverified_quotes": [],
+          "contradiction_flag": false,
+          "citation_valid": true,
+          "reason": "High lexical overlap with valid citation"
+        },
+        {
+          "claim_index": 2,
+          "claim_text": "It sent 46 reviews to human review, while 5 mistakes passed the confidence check .",
+          "cited_ids": [
+            "P2"
+          ],
+          "status": "SUPPORTED",
+          "support_score": 0.9,
+          "matched_passage_id": "P2",
+          "missing_numbers": [],
+          "unverified_quotes": [],
+          "contradiction_flag": false,
+          "citation_valid": true,
+          "reason": "High lexical overlap with valid citation"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "case_id": "CG-05",
+      "question": "What exact quote describes the cosine similarity threshold used?",
+      "answer": "The setup applies \"cosine threshold of 0.45 across reranked chunks\" during retrieval [P1].",
+      "expected_abstain": false,
+      "abstained": false,
+      "faithfulness": 0.0,
+      "citation_precision": 0.0,
+      "numeric_accuracy": 0.0,
+      "claims": [
+        {
+          "claim_index": 1,
+          "claim_text": "The setup applies \"cosine threshold of 0.45 across reranked chunks\" during retrieval .",
+          "cited_ids": [
+            "P1"
+          ],
+          "status": "UNSUPPORTED",
+          "support_score": 0.3,
+          "matched_passage_id": "P1",
+          "missing_numbers": [
+            "0.45"
+          ],
+          "unverified_quotes": [
+            "cosine threshold of 0.45 across reranked chunks"
+          ],
+          "contradiction_flag": false,
+          "citation_valid": true,
+          "reason": "Ungrounded number(s): 0.45"
+        }
+      ],
+      "verdict": "FAIL"
+    },
+    {
+      "case_id": "CG-06",
+      "question": "What GPU cluster size was used to train the custom foundation model?",
+      "answer": "I cannot answer this question because there is not enough information in the provided passages.",
+      "expected_abstain": true,
+      "abstained": true,
+      "faithfulness": 1.0,
+      "citation_precision": 1.0,
+      "numeric_accuracy": 1.0,
+      "claims": [],
+      "verdict": "PASS"
+    }
+  ]
+}
